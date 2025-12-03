@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+</head>
+<body>
+    <h2>Enter your information below</h2>
+    <form method = "POST">
+        {{ form.hidden_tag() }}
+ <div>
+     {{ form.patient_or_provider.label }}
+     {% for subfield in form.patient_or_provider %}
+        <div>
+            <strong>
+            {{ subfield }}{{ subfield.label }}
+            </strong>
+        </div>
+     {% endfor %}
+ </div>
+ <div>
+        {{ form.first_name.label }} {{ form.first_name(size=32) }}
+        {% for error in form.first_name.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.last_name.label }} {{ form.last_name(size=32) }}
+        {% for error in form.last_name.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.phone_number.label }} {{ form.phone_number(size=32) }}
+        {% for error in form.phone_number.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.user_email.label }} {{ form.user_email(size=32) }}
+        {% for error in form.user_email.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.password.label }} {{ form.password(size=32) }}
+        {% for error in form.password.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.confirm_password.label }} {{ form.confirm_password(size=32) }}
+        {% for error in form.confirm_password.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <br>
+    <div>
+        {{ form.submit_button() }}
+    </div>
+        <div>
+            <h3>Already have an account?</h3>
+            <a class = "btn btn-primary" href = "{{ url_for('login') }}">Login</a>
+        </div>
+        <br>
+    </form>
+<div>
+    <a href = "{{ url_for('home') }}">
+        <button>Back</button>
+    </a>
+</div>
+</body>
+</html>
